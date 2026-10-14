@@ -158,7 +158,7 @@ STDOUT and STDERR are honored for logged messages and errors, respectively. The 
 
 ### CLI
 
-There are three ways to run this as a command line app. Note that in all cases you will specific environment variables set. For local development and testing you can do this with a `.env` file in your current directory (see `.env.sample` for the expected format).
+There are three ways to run this as a command line app. Note that in all cases you will be required to set the environment variables. For local development and testing you can do this with a `.env` file in your current directory (see `.env.sample` for the expected format).
 
 1. Local project
 
