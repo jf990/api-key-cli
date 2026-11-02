@@ -30,7 +30,8 @@ import {
     updatePortalItem,
     deletePortalItem,
     getLocationServiceEndpointFromPrivilege,
-    getPortalSelfURL
+    getPortalSelfURL,
+    getCommunitySelfURL
 } from "./arcGISItemHelpers.js";
 import { createServiceUsageReport } from "./usageReport.js";
 
@@ -434,8 +435,25 @@ async function inspectAPIKeyToken(token, referrer = "", outFile = "stdout", form
             }
             const jsonResponse = await response.json();
             if (jsonResponse.error) {
-                log(`Error ${jsonResponse.error.code}: ${jsonResponse.error.message} ${JSON.stringify(jsonResponse.error.details)}`, "error");
-                return process.exit(90);
+                if (jsonResponse.error.code === 498 || jsonResponse.error.code === 403) {
+                    const communityResponse = await fetch(getCommunitySelfURL(environment, token), {
+                        method: "GET",
+                        headers: {
+                            Accept: "application/json",
+                            Referer: referrer
+                        }
+                    });
+                    if (communityResponse.ok) {
+                        const communityJson = await communityResponse.json();
+                        log(`Community response: ${JSON.stringify(communityJson, null, 2)}`, "data");
+                    } else {
+                        log(`Community error ${communityResponse.status}: ${communityResponse.statusText}`, "error");
+                        return process.exit(90);
+                    }
+                } else {
+                    log(`Error ${jsonResponse.error.code}: ${jsonResponse.error.message} ${JSON.stringify(jsonResponse.error.details)}`, "error");
+                    return process.exit(90);
+                }
             } else {
                 const reducedResponse = {
                     owner: jsonResponse.name,
@@ -445,7 +463,8 @@ async function inspectAPIKeyToken(token, referrer = "", outFile = "stdout", form
                     appTitle: jsonResponse.appInfo.appTitle,
                     itemId: jsonResponse.appInfo.itemId,
                     expirationDate: jsonResponse.appInfo.expirationDate,
-                    privileges: jsonResponse.appInfo.privileges
+                    privileges: jsonResponse.appInfo.privileges,
+                    httpReferer: jsonResponse.appInfo.httpReferer
                 };
                 if (format === "json") {
                     await saveJSONFile(reducedResponse, outFile);
