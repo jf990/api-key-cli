@@ -44,20 +44,20 @@
     "dependencies": {
         "@eslint/compat": "^2.1.1",
         "@eslint/js": "^10.0.1",
-        "@esri/arcgis-rest-developer-credentials": "^4.11.0",
-        "@esri/arcgis-rest-portal": "^4.11.0",
-        "@esri/arcgis-rest-request": "^4.11.0",
-        "chalk": "^6.0.0",
-        "dotenv": "^17.4.2",
-        "eslint": "^10.11.0",
+        "@esri/arcgis-rest-developer-credentials": "^5.0.0",
+        "@esri/arcgis-rest-portal": "^5.0.0",
+        "@esri/arcgis-rest-request": "^5.0.0",
+        "chalk": "^6.0.1",
+        "dotenv": "^18.0.10",
+        "eslint": "^10.16.0",
         "esm": "^3.2.25",
-        "fs-extra": "^11.4.0",
-        "globals": "^17.12.0",
+        "fs-extra": "^11.4.1",
+        "globals": "^17.15.0",
         "path": "^0.12.7",
         "yaml": "^2.9.1",
-        "yargs": "^18.1.0"
+        "yargs": "^18.2.0"
     },
     "devDependencies": {
-        "jest": "^30.5.1"
+        "jest": "^30.5.2"
     }
 }

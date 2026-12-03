@@ -171,6 +171,19 @@ function getPortalSelfURL(environment = "prod", token = "") {
 }
 
 /**
+ * Get the URL for the community self endpoint, optionally including a token. This is used to
+ * return the community information about the token.
+ * @param {string} environment Which environment to use, default is prod.
+ * @param {string} token Optional token to append to query string.
+ * @returns {string} A fully qualified URL.
+ */
+function getCommunitySelfURL(environment = "prod", token = "") {
+    const domain = resolveDomain("portal", environment);
+    const addToken = token ? `&token=${encodeURIComponent(token)}` : "";
+    return `https://${domain}/sharing/rest/community/self?f=json${addToken}`;
+}
+
+/**
  * Resolve the domain for a given environment and ArcGIS service. For example, if the environment is "prod" and
  * the service is "basemaps", it will return the corresponding ArcGIS domain for basemaps (e.g., "basemaps-api.arcgis.com").
  * @param {string} service Intended ArcGIS service, must be one of the pre-defined ArcGIS location service types.
@@ -652,5 +665,6 @@ export {
     privilegeToService,
     getLocationServiceEndpointFromPrivilege,
     registerAPIKeyApp,
-    getPortalSelfURL
+    getPortalSelfURL,
+    getCommunitySelfURL
 };

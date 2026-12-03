@@ -9,7 +9,8 @@ import {
     resolveFullServicePath,
     privilegeToService,
     getLocationServiceEndpointFromPrivilege,
-    getPortalSelfURL
+    getPortalSelfURL,
+    getCommunitySelfURL
 } from "../source/arcGISItemHelpers.js";
 import { describe, afterEach, expect, test } from '@jest/globals';
 
@@ -74,5 +75,15 @@ describe("ArcGISItemHelpers helper functions", function() {
         expect(getPortalSelfURL("qa", "myToken")).toBe("https://qaext.arcgis.com/sharing/rest/portals/self?f=json&token=myToken");
         expect(getPortalSelfURL("zzz")).toBe("https://www.arcgis.com/sharing/rest/portals/self?f=json");
         expect(getPortalSelfURL("zzz", "myToken")).toBe("https://www.arcgis.com/sharing/rest/portals/self?f=json&token=myToken");
+    });
+
+    test("getCommunitySelfURL returns correct URL for all three environments", function() {
+        expect(getCommunitySelfURL("prod")).toBe("https://www.arcgis.com/sharing/rest/community/self?f=json");
+        expect(getCommunitySelfURL("prod", "myToken")).toBe("https://www.arcgis.com/sharing/rest/community/self?f=json&token=myToken");
+        expect(getCommunitySelfURL("dev")).toBe("https://devext.arcgis.com/sharing/rest/community/self?f=json");
+        expect(getCommunitySelfURL("dev", "myToken")).toBe("https://devext.arcgis.com/sharing/rest/community/self?f=json&token=myToken");
+        expect(getCommunitySelfURL("qa")).toBe("https://qaext.arcgis.com/sharing/rest/community/self?f=json");
+        expect(getCommunitySelfURL("qa", "myToken")).toBe("https://qaext.arcgis.com/sharing/rest/community/self?f=json&token=myToken");
+        expect(getCommunitySelfURL("zzz")).toBe("https://www.arcgis.com/sharing/rest/community/self?f=json");
     });
 });
