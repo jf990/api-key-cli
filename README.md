@@ -114,7 +114,7 @@ Certain parameters can be sent in via environment variables. These will override
 
 - `ARCGIS_USER_NAME`: (required) Set to the account user name of the account to use.
 - `ARCGIS_USER_PASSWORD`: (required) Password to account.
-- `ARCGIS_TOKEN`: (optional) An ArcGIS access token or API key, this will override any `-t` CLI argument.
+- `ARCGIS_TOKEN`: (optional) An ArcGIS access token or API key, this will override any `-t` CLI argument. This is provided so you don't have to put your token on a command line or script.
 - `ARCGIS_ITEM_ID`: (optional) An ArcGIS portal item identifier, this will override any `-i` CLI argument.
 
 Do not commit the `.env` file to source control. This is only a convinenence, always keep your API keys and user name/password private.

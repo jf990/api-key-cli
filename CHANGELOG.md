@@ -2,7 +2,7 @@
 
 This file tracks changes made by each version release.
 
-## v1.2.2
+## v1.2.2 5-Oct-2026
 
 - Added the ability to test on Esri's dev and qa tiers (if the developer has access to them). Use the `ARCGIS_ENVIRONMENT` environment variable or the `-s` CLI option.
 - Added new action to inspect the ArcGIS user account, `-a account`. Returns user account properties such as user type, subscription, email address.
